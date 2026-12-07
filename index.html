@@ -1,0 +1,1179 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rebella Confecções | Moda Contemporânea & Exclusiva</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            rebella: {
+              bg: '#FAF8F6',
+              dark: '#1C1917',
+              accent: '#B75D49', // Terracota sofisticado
+              accentHover: '#9E4B39',
+              sand: '#EFEAE4',
+              muted: '#78716C'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-rebella-bg text-rebella-dark font-sans antialiased selection:bg-rebella-accent selection:text-white overflow-x-hidden">
+
+  <!-- Barra de Anúncios Superior -->
+  <div class="bg-rebella-dark text-white text-xs sm:text-sm py-2.5 px-4 text-center tracking-wide">
+    <span class="font-medium">✨ FRETE GRÁTIS</span> para todo o Brasil em compras acima de <span class="font-semibold text-amber-200">R$ 299,90</span> | Parcele em até <span class="font-semibold">6x sem juros</span>
+  </div>
+
+  <!-- Cabeçalho / Navegação -->
+  <header class="sticky top-0 z-40 bg-rebella-bg/95 backdrop-blur-md border-b border-stone-200/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Botão Menu Mobile -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-rebella-dark hover:bg-rebella-sand transition" aria-label="Abrir Menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Logotipo Rebella Confecções -->
+        <a href="#" class="flex flex-col items-center md:items-start group">
+          <span class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-rebella-dark group-hover:text-rebella-accent transition">
+            REBELLA
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.35em] text-rebella-muted -mt-1 font-medium">
+            Confecções
+          </span>
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-stone-700">
+          <a href="#colecao" onclick="filterByCategory('Todos')" class="hover:text-rebella-accent transition">Lançamentos</a>
+          <a href="#colecao" onclick="filterByCategory('Vestidos')" class="hover:text-rebella-accent transition">Vestidos</a>
+          <a href="#colecao" onclick="filterByCategory('Alfaiataria')" class="hover:text-rebella-accent transition">Alfaiataria</a>
+          <a href="#colecao" onclick="filterByCategory('Conjuntos')" class="hover:text-rebella-accent transition">Conjuntos</a>
+          <a href="#sobre" class="hover:text-rebella-accent transition">A Marca</a>
+        </nav>
+
+        <!-- Ações (Busca & Sacola) -->
+        <div class="flex items-center space-x-2 sm:space-x-4">
+          <div class="relative hidden sm:block">
+            <input 
+              type="text" 
+              id="search-input" 
+              placeholder="Buscar peça..." 
+              class="bg-rebella-sand/80 border border-stone-200 rounded-full pl-10 pr-4 py-2 text-sm w-44 lg:w-60 focus:outline-none focus:border-rebella-accent focus:bg-white transition"
+            />
+            <i data-lucide="search" class="w-4 h-4 text-rebella-muted absolute left-3.5 top-2.5"></i>
+          </div>
+
+          <button 
+            onclick="toggleCart(true)" 
+            class="relative p-2.5 rounded-full bg-rebella-sand hover:bg-stone-200/80 text-rebella-dark transition flex items-center gap-2"
+            aria-label="Abrir Sacola"
+          >
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="hidden lg:inline text-sm font-medium pr-1">Sacola</span>
+            <span id="cart-badge" class="absolute -top-1 -right-1 bg-rebella-accent text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">
+              0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Busca Mobile -->
+      <div class="sm:hidden pb-3">
+        <div class="relative">
+          <input 
+            type="text" 
+            id="search-input-mobile" 
+            placeholder="O que você procura hoje?" 
+            class="w-full bg-rebella-sand/80 border border-stone-200 rounded-full pl-10 pr-4 py-2 text-sm focus:outline-none focus:border-rebella-accent focus:bg-white transition"
+          />
+          <i data-lucide="search" class="w-4 h-4 text-rebella-muted absolute left-3.5 top-2.5"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Dropdown Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-200 px-6 py-4 space-y-3">
+      <a href="#colecao" onclick="filterByCategory('Todos'); toggleMobileMenu()" class="block py-2 text-sm font-medium hover:text-rebella-accent">Ver Toda Coleção</a>
+      <a href="#colecao" onclick="filterByCategory('Vestidos'); toggleMobileMenu()" class="block py-2 text-sm font-medium hover:text-rebella-accent">Vestidos</a>
+      <a href="#colecao" onclick="filterByCategory('Alfaiataria'); toggleMobileMenu()" class="block py-2 text-sm font-medium hover:text-rebella-accent">Alfaiataria</a>
+      <a href="#colecao" onclick="filterByCategory('Conjuntos'); toggleMobileMenu()" class="block py-2 text-sm font-medium hover:text-rebella-accent">Conjuntos</a>
+      <a href="#sobre" onclick="toggleMobileMenu()" class="block py-2 text-sm font-medium hover:text-rebella-accent">Sobre a Rebella</a>
+    </div>
+  </header>
+
+  <!-- Hero Section (Banner Principal) -->
+  <section class="relative bg-rebella-sand overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Texto Hero -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-stone-200/80 text-xs font-semibold uppercase tracking-widest text-rebella-accent">
+            <span class="w-2 h-2 rounded-full bg-rebella-accent animate-pulse"></span>
+            Coleção Essência 2026
+          </div>
+          
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-rebella-dark leading-[1.12]">
+            Elegância que veste a sua <span class="italic font-normal text-rebella-accent">autenticidade.</span>
+          </h1>
+          
+          <p class="text-base sm:text-lg text-stone-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Peças confeccionadas com tecidos nobres, modelagem impecável e acabamento artesanal direto do nosso ateliê para o seu guarda-roupa.
+          </p>
+          
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#colecao" class="w-full sm:w-auto px-8 py-4 rounded-full bg-rebella-dark text-white font-semibold text-sm tracking-wide hover:bg-rebella-accent transition shadow-lg shadow-stone-900/10 text-center">
+              Explorar Coleção
+            </a>
+            <a href="#atacado" class="w-full sm:w-auto px-8 py-4 rounded-full bg-white text-rebella-dark border border-stone-300 font-semibold text-sm tracking-wide hover:border-rebella-dark transition text-center">
+              Atacado & Revenda
+            </a>
+          </div>
+
+          <!-- Diferenciais Rápidos -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-stone-300/70 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="font-serif text-xl sm:text-2xl font-bold text-rebella-dark">100%</p>
+              <p class="text-xs text-stone-500">Confecção Própria</p>
+            </div>
+            <div>
+              <p class="font-serif text-xl sm:text-2xl font-bold text-rebella-dark">PP ao GG</p>
+              <p class="text-xs text-stone-500">Grade Inclusiva</p>
+            </div>
+            <div>
+              <p class="font-serif text-xl sm:text-2xl font-bold text-rebella-dark">4.9 ★</p>
+              <p class="text-xs text-stone-500">+4.500 Clientes</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Imagem Hero -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-3xl overflow-hidden shadow-2xl aspect-[4/5] max-h-[620px] mx-auto bg-stone-200">
+            <img 
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80" 
+              onerror="this.src='https://placehold.co/800x1000/EFEAE4/1C1917?text=Rebella+Confeccoes'"
+              alt="Modelo vestindo coleção Rebella Confecções" 
+              class="w-full h-full object-cover object-center"
+            />
+            <!-- Card Flutuante no Hero -->
+            <div class="absolute bottom-5 left-5 right-5 sm:right-auto bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-stone-100 flex items-center gap-4">
+              <div class="w-12 h-12 rounded-xl bg-rebella-accent/10 text-rebella-accent flex items-center justify-center shrink-0">
+                <i data-lucide="sparkles" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-rebella-accent">Destaque da Semana</p>
+                <p class="font-serif font-bold text-sm text-rebella-dark">Conjunto Linho Aurora</p>
+                <p class="text-xs text-stone-600 font-medium">A partir de R$ 249,90</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefícios / Garantias -->
+  <section class="border-b border-stone-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex items-center gap-4 p-3 rounded-2xl">
+          <div class="w-11 h-11 rounded-full bg-rebella-sand flex items-center justify-center text-rebella-accent shrink-0">
+            <i data-lucide="truck" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-semibold text-sm">Envio Rápido</h3>
+            <p class="text-xs text-stone-500">Despacho em até 24h úteis</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 p-3 rounded-2xl">
+          <div class="w-11 h-11 rounded-full bg-rebella-sand flex items-center justify-center text-rebella-accent shrink-0">
+            <i data-lucide="credit-card" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-semibold text-sm">Até 6x Sem Juros</h3>
+            <p class="text-xs text-stone-500">Ou 5% OFF no PIX</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 p-3 rounded-2xl">
+          <div class="w-11 h-11 rounded-full bg-rebella-sand flex items-center justify-center text-rebella-accent shrink-0">
+            <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-semibold text-sm">Primeira Troca Grátis</h3>
+            <p class="text-xs text-stone-500">Até 30 dias após o recebimento</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 p-3 rounded-2xl">
+          <div class="w-11 h-11 rounded-full bg-rebella-sand flex items-center justify-center text-rebella-accent shrink-0">
+            <i data-lucide="scissors" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-semibold text-sm">Qualidade de Ateliê</h3>
+            <p class="text-xs text-stone-500">Tecidos selecionados e duráveis</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção Principal de Produtos (Catálogo com Valores) -->
+  <main id="colecao" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    
+    <!-- Cabeçalho do Catálogo & Filtros -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-rebella-accent">Catálogo Oficial</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rebella-dark mt-1">Nossas Peças & Valores</h2>
+      </div>
+
+      <!-- Botões de Categoria -->
+      <div id="category-filters" class="flex flex-wrap gap-2">
+        <button onclick="filterByCategory('Todos')" data-cat="Todos" class="cat-btn active px-5 py-2.5 rounded-full text-sm font-medium transition bg-rebella-dark text-white">
+          Todos (8)
+        </button>
+        <button onclick="filterByCategory('Vestidos')" data-cat="Vestidos" class="cat-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-white border border-stone-200 text-stone-700 hover:border-rebella-dark">
+          Vestidos
+        </button>
+        <button onclick="filterByCategory('Alfaiataria')" data-cat="Alfaiataria" class="cat-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-white border border-stone-200 text-stone-700 hover:border-rebella-dark">
+          Alfaiataria
+        </button>
+        <button onclick="filterByCategory('Conjuntos')" data-cat="Conjuntos" class="cat-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-white border border-stone-200 text-stone-700 hover:border-rebella-dark">
+          Conjuntos
+        </button>
+        <button onclick="filterByCategory('Blusas')" data-cat="Blusas" class="cat-btn px-5 py-2.5 rounded-full text-sm font-medium transition bg-white border border-stone-200 text-stone-700 hover:border-rebella-dark">
+          Blusas & Tricô
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Ordenação e Contagem -->
+    <div class="flex items-center justify-between bg-white px-5 py-3.5 rounded-2xl border border-stone-200/80 mb-8">
+      <p id="product-count" class="text-sm text-stone-600 font-medium">Mostrando 8 produtos</p>
+      <div class="flex items-center gap-2">
+        <label for="sort-select" class="text-xs sm:text-sm text-stone-500">Ordenar:</label>
+        <select id="sort-select" onchange="renderProducts()" class="text-xs sm:text-sm font-semibold text-rebella-dark bg-transparent focus:outline-none cursor-pointer">
+          <option value="featured">Destaques</option>
+          <option value="price-asc">Menor Preço</option>
+          <option value="price-desc">Maior Preço</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Grade de Produtos -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+      <!-- Os cards dos produtos serão inseridos via JavaScript -->
+    </div>
+
+    <!-- Mensagem caso nenhum produto seja encontrado na busca -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-stone-200">
+      <i data-lucide="search-x" class="w-12 h-12 text-stone-400 mx-auto mb-3"></i>
+      <h3 class="font-serif text-xl font-bold text-rebella-dark">Nenhuma peça encontrada</h3>
+      <p class="text-sm text-stone-500 mt-1 mb-5">Tente buscar por outro termo ou limpe os filtros.</p>
+      <button onclick="resetFilters()" class="px-6 py-2.5 rounded-full bg-rebella-dark text-white text-sm font-medium hover:bg-rebella-accent transition">
+        Limpar Filtros
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Seção Sobre a Rebella Confecções -->
+  <section id="sobre" class="bg-rebella-sand py-16 sm:py-24 border-t border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="grid grid-cols-2 gap-4">
+          <img 
+            src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=600&q=80" 
+            onerror="this.src='https://placehold.co/500x650/D6CCC2/1C1917?text=Atelie+Rebella'"
+            alt="Tecidos e confecção Rebella" 
+            class="rounded-3xl object-cover w-full h-72 sm:h-80 shadow-md"
+          />
+          <img 
+            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=600&q=80" 
+            onerror="this.src='https://placehold.co/500x650/D6CCC2/1C1917?text=Modelagem+Exclusiva'"
+            alt="Arara de roupas Rebella" 
+            class="rounded-3xl object-cover w-full h-72 sm:h-80 shadow-md mt-8"
+          />
+        </div>
+        <div class="space-y-6">
+          <span class="text-xs font-bold uppercase tracking-widest text-rebella-accent">Nossa História</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rebella-dark leading-tight">
+            Do corte preciso ao caimento perfeito em cada detalhe.
+          </h2>
+          <p class="text-stone-600 leading-relaxed">
+            A <strong>Rebella Confecções</strong> nasceu com o propósito de unir sofisticação atemporal e conforto real para a mulher contemporânea. Cada peça é desenvolvida em nossa própria fábrica, passando por rigoroso controle de qualidade desde a escolha do fio até a costura final.
+          </p>
+          <p class="text-stone-600 leading-relaxed">
+            Trabalhamos com linho misto, viscose sarjada, crepe alfaiataria e tricôs de toque macio, garantindo durabilidade e valor justo direto de fábrica.
+          </p>
+          <div id="atacado" class="bg-white p-6 rounded-2xl border border-stone-200/80 shadow-sm">
+            <h4 class="font-serif font-bold text-lg text-rebella-dark flex items-center gap-2">
+              <i data-lucide="store" class="w-5 h-5 text-rebella-accent"></i>
+              Quer revender Rebella Confecções?
+            </h4>
+            <p class="text-sm text-stone-600 mt-1 mb-4">
+              Condições especiais para lojistas e sacoleiras com pedido mínimo de 10 peças variadas e 30% de desconto na tabela de atacado.
+            </p>
+            <button onclick="showToast('Solicitação de catálogo atacado enviada! Nossa equipe entrará em contato.')" class="inline-flex items-center gap-2 text-sm font-semibold text-rebella-accent hover:text-rebella-dark transition">
+              Solicitar Tabela de Atacado <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="bg-rebella-dark text-stone-300 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-stone-800">
+        
+        <div class="space-y-4">
+          <div>
+            <span class="font-serif text-2xl font-bold text-white tracking-tight">REBELLA</span>
+            <p class="text-[10px] uppercase tracking-[0.35em] text-stone-400">Confecções</p>
+          </div>
+          <p class="text-sm text-stone-400 leading-relaxed">
+            Moda feminina autoral com fabricação própria. Elegância, conforto e preço justo direto do ateliê.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Endereço</h4>
+          <ul class="space-y-2.5 text-sm text-stone-400">
+            <li class="flex items-start gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-rebella-accent shrink-0 mt-0.5"></i> <span>Da Amizade, 90 - Vila Dainese, Santa Bárbara - CEP: 1</span></li>
+            <li class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-rebella-accent shrink-0"></i> Seg a Sex: 08h às 18h</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Ganhe 10% OFF</h4>
+          <p class="text-sm text-stone-400 mb-4">Cadastre-se para receber novidades e cupom na primeira compra.</p>
+          <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+            <input type="email" required placeholder="Seu melhor e-mail" class="w-full px-4 py-2.5 rounded-full bg-stone-800 border border-stone-700 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-rebella-accent" />
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-rebella-accent hover:bg-rebella-accentHover text-white text-sm font-semibold transition shrink-0">
+              OK
+            </button>
+          </form>
+        </div>
+
+      </div>
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+        <p>© 2026 Rebella Confecções Ltda. Todos os direitos reservados.</p>
+        <p>CNPJ: 42.198.450/0001-88 | Pagamento 100% Seguro</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Detalhes do Produto (Seleção de Tamanho e Cor) -->
+  <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in relative">
+      <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-stone-100 flex items-center justify-center text-rebella-dark shadow-md transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      
+      <div id="modal-content" class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Preenchido via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Gaveta Lateral da Sacola de Compras (Carrinho) -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <!-- Overlay -->
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/50 backdrop-blur-xs transition-opacity"></div>
+    
+    <!-- Painel -->
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col justify-between">
+      
+      <!-- Cabeçalho da Sacola -->
+      <div class="p-6 border-b border-stone-200 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-rebella-accent"></i>
+          <h3 class="font-serif text-xl font-bold text-rebella-dark">Sua Sacola</h3>
+        </div>
+        <button onclick="toggleCart(false)" class="p-2 rounded-full hover:bg-stone-100 text-stone-500 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Barra de Progresso Frete Grátis -->
+      <div class="bg-rebella-sand/70 px-6 py-3 border-b border-stone-200/70">
+        <p id="free-shipping-text" class="text-xs font-medium text-stone-700 mb-1.5">
+          Faltam <span class="font-bold text-rebella-accent">R$ 299,90</span> para Frete Grátis!
+        </p>
+        <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+          <div id="free-shipping-bar" class="h-full bg-rebella-accent transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Lista de Itens -->
+      <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Itens renderizados via JS -->
+      </div>
+
+      <!-- Rodapé / Resumo do Pedido e Dados do Cliente -->
+      <form id="checkout-form" onsubmit="checkoutOrder(event)" class="p-6 border-t border-stone-200 bg-rebella-bg space-y-4 max-h-[65vh] overflow-y-auto">
+        
+        <!-- Campos de Identificação do Cliente e Endereço -->
+        <div id="checkout-customer-fields" class="space-y-3 hidden">
+          <div class="space-y-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-700 flex items-center gap-1.5">
+              <i data-lucide="user-check" class="w-3.5 h-3.5 text-rebella-accent"></i>
+              Seus Dados para o Pedido
+            </p>
+            <input 
+              type="text" 
+              id="customer-name" 
+              required 
+              placeholder="Nome completo" 
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-sm text-rebella-dark placeholder-stone-400 focus:outline-none focus:border-rebella-accent transition"
+            />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input 
+                type="email" 
+                id="customer-email" 
+                required 
+                placeholder="Seu e-mail" 
+                class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-sm text-rebella-dark placeholder-stone-400 focus:outline-none focus:border-rebella-accent transition"
+              />
+              <input 
+                type="tel" 
+                id="customer-whatsapp" 
+                required 
+                placeholder="WhatsApp (DDD + número)" 
+                class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-sm text-rebella-dark placeholder-stone-400 focus:outline-none focus:border-rebella-accent transition"
+              />
+            </div>
+          </div>
+
+          <!-- Endereço para Cálculo do Frete -->
+          <div class="space-y-2 pt-2 border-t border-stone-200/80">
+            <p class="text-xs font-bold uppercase tracking-wider text-stone-700 flex items-center gap-1.5">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-rebella-accent"></i>
+              Endereço para Cálculo do Frete
+            </p>
+            <div class="grid grid-cols-3 gap-2">
+              <input 
+                type="text" 
+                id="customer-cep" 
+                required 
+                maxlength="9"
+                oninput="handleCepInput(this)"
+                placeholder="CEP (00000-000)" 
+                class="col-span-1 px-3 py-2 rounded-xl bg-white border border-stone-200 text-sm text-rebella-dark placeholder-stone-400 focus:outline-none focus:border-rebella-accent transition"
+              />
+              <input 
+                type="text" 
+                id="customer-street" 
+                required 
+                placeholder="Rua / Avenida" 
+                class="col-span-2 px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-sm text-rebella-dark placeholder-stone-400 focus:outline-none focus:border-rebella-accent transition"
+              />
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <input 
+                type="text" 
+                id="customer-number" 
+                required 
+                placeholder="Número" 
+                class="col-span-1 px-3 py-2 rounded-xl bg-white border border-stone-200 text-sm text-rebella-dark placeholder-stone-400 focus:outline-none focus:border-rebella-accent transition"
+              />
+              <input 
+                type="text" 
+                id="customer-neighborhood" 
+                required 
+                placeholder="Bairro" 
+                class="col-span-2 px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-sm text-rebella-dark placeholder-stone-400 focus:outline-none focus:border-rebella-accent transition"
+              />
+            </div>
+            <input 
+              type="text" 
+              id="customer-city" 
+              required 
+              placeholder="Cidade - Estado (Ex: Santa Bárbara d'Oeste - SP)" 
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-sm text-rebella-dark placeholder-stone-400 focus:outline-none focus:border-rebella-accent transition"
+            />
+          </div>
+        </div>
+
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-stone-600">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">R$ 0,00</span>
+          </div>
+          <div class="flex justify-between text-stone-600">
+            <span>Frete</span>
+            <span id="cart-shipping" class="font-medium">Informe o CEP acima</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-rebella-dark pt-2 border-t border-stone-200">
+            <span>Total</span>
+            <span id="cart-total">R$ 0,00</span>
+          </div>
+          <p id="cart-installments" class="text-xs text-stone-500 text-right">ou em até 6x sem juros</p>
+        </div>
+
+        <button type="submit" class="w-full py-4 rounded-full bg-rebella-dark hover:bg-rebella-accent text-white font-semibold text-sm tracking-wide transition shadow-lg flex items-center justify-center gap-2">
+          <span>Finalizar Compra</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Notificação Flutuante (Toast) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-3 bg-rebella-dark text-white px-6 py-3.5 rounded-full shadow-xl text-sm font-medium">
+    <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+    <span id="toast-message">Peça adicionada à sacola!</span>
+  </div>
+
+  <!-- Script Principal da Loja -->
+  <script>
+    // Catálogo de Produtos da Rebella Confecções com Valores em Reais
+    const products = [
+      {
+        id: 1,
+        name: "Vestido Midi Linho Serena",
+        category: "Vestidos",
+        price: 239.90,
+        oldPrice: 289.90,
+        badge: "Mais Vendido",
+        image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80",
+        description: "Vestido midi confeccionado em linho misto com elastano, fenda lateral discreta, alças reguláveis e fechamento posterior em zíper invisível.",
+        sizes: ["PP", "P", "M", "G", "GG"],
+        colors: ["Terracota", "Off-White", "Areia"]
+      },
+      {
+        id: 2,
+        name: "Conjunto Alfaiataria Aurora",
+        category: "Conjuntos",
+        price: 329.90,
+        oldPrice: 379.90,
+        badge: "Lançamento",
+        image: "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=80",
+        description: "Conjunto composto por colete estruturado com botões forrados e calça pantalona de cintura alta com pregas frontais. Caimento impecável.",
+        sizes: ["P", "M", "G", "GG"],
+        colors: ["Bege Claro", "Preto", "Verde Oliva"]
+      },
+      {
+        id: 3,
+        name: "Blazer Estruturado Milano",
+        category: "Alfaiataria",
+        price: 279.90,
+        oldPrice: null,
+        badge: null,
+        image: "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?auto=format&fit=crop&w=700&q=80",
+        description: "Blazer alongado em crepe alfaiataria encorpado com forro acetinado, ombreiras sutis e bolsos funcionais. Peça-chave para qualquer estação.",
+        sizes: ["PP", "P", "M", "G"],
+        colors: ["Caramelo", "Off-White", "Preto"]
+      },
+      {
+        id: 4,
+        name: "Calça Pantalona Chiara",
+        category: "Alfaiataria",
+        price: 189.90,
+        oldPrice: 219.90,
+        badge: "Oferta",
+        image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=700&q=80",
+        description: "Calça pantalona em viscose sarjada de alta gramatura que não marca e não amassa com facilidade. Cintura alta que alonga a silhueta.",
+        sizes: ["36", "38", "40", "42", "44"],
+        colors: ["Cru", "Marrom Café", "Preto"]
+      },
+      {
+        id: 5,
+        name: "Vestido Longo Fluido Isis",
+        category: "Vestidos",
+        price: 269.90,
+        oldPrice: null,
+        badge: "Exclusivo",
+        image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=700&q=80",
+        description: "Vestido longo em tecido toque de seda com decote em V transpassado, cintura marcada com faixa removível e saia fluida em camadas.",
+        sizes: ["P", "M", "G", "GG"],
+        colors: ["Vinho", "Azul Marinho", "Champagne"]
+      },
+      {
+        id: 6,
+        name: "Conjunto Tricô Modal Bella",
+        category: "Conjuntos",
+        price: 249.90,
+        oldPrice: 299.90,
+        badge: "Conforto",
+        image: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=700&q=80",
+        description: "Conjunto em tricô modal macio composto por blusa manga longa gola alta e saia midi reta com fenda traseira. Ideal para dias amenos.",
+        sizes: ["Tamanho Único (36 ao 42)"],
+        colors: ["Nude Rosé", "Cinza Mescla", "Preto"]
+      },
+      {
+        id: 7,
+        name: "Blusa Manga Bufante Helena",
+        category: "Blusas",
+        price: 129.90,
+        oldPrice: 159.90,
+        badge: null,
+        image: "https://images.unsplash.com/photo-1564257631407-4deb1f99d992?auto=format&fit=crop&w=700&q=80",
+        description: "Blusa romântica e versátil em tricoline 100% algodão com mangas levemente bufantes, punho ajustado e decote quadrado.",
+        sizes: ["PP", "P", "M", "G", "GG"],
+        colors: ["Branco", "Azul Celeste", "Terracota"]
+      },
+      {
+        id: 8,
+        name: "Camisa Social Alongada Sofia",
+        category: "Blusas",
+        price: 159.90,
+        oldPrice: null,
+        badge: "Clássico",
+        image: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=80",
+        description: "Camisa clássica com modelagem levemente oversized, botões madrepérola e tecido leve de toque fresco. Use fechada ou como terceira peça.",
+        sizes: ["P", "M", "G", "GG"],
+        colors: ["Branco", "Listrado Areia", "Verde Sálvia"]
+      }
+    ];
+
+    // Estado da Aplicação
+    let currentCategory = 'Todos';
+    let searchQuery = '';
+    let cart = [];
+    let selectedModalSize = '';
+    let selectedModalColor = '';
+    let calculatedShipping = null;
+
+    // Máscara de CEP e Cálculo Dinâmico de Frete
+    function handleCepInput(input) {
+      let digits = input.value.replace(/\D/g, '').slice(0, 8);
+      if (digits.length > 5) {
+        input.value = `${digits.slice(0, 5)}-${digits.slice(5)}`;
+      } else {
+        input.value = digits;
+      }
+
+      if (digits.length === 8) {
+        // Simula valor de frete conforme região do CEP (SP vs outros estados)
+        const firstDigit = parseInt(digits[0], 10);
+        if (digits.startsWith('134')) {
+          calculatedShipping = 9.90; // Região local (Santa Bárbara d'Oeste / Americana)
+        } else if (firstDigit === 0 || firstDigit === 1) {
+          calculatedShipping = 16.90; // Estado de São Paulo
+        } else if (firstDigit >= 2 && firstDigit <= 3) {
+          calculatedShipping = 22.90; // Sudeste
+        } else {
+          calculatedShipping = 29.90; // Demais regiões do Brasil
+        }
+      } else {
+        calculatedShipping = null;
+      }
+
+      updateCartUI();
+    }
+
+    // Formatar moeda para Real Brasileiro (BRL)
+    function formatBRL(value) {
+      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // Renderizar Grade de Produtos
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const emptyState = document.getElementById('empty-state');
+      const countEl = document.getElementById('product-count');
+      const sortValue = document.getElementById('sort-select').value;
+
+      // Filtrar
+      let filtered = products.filter(p => {
+        const matchesCat = currentCategory === 'Todos' || p.category === currentCategory;
+        const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                              p.category.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCat && matchesSearch;
+      });
+
+      // Ordenar
+      if (sortValue === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortValue === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      countEl.textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'peça' : 'peças'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(product => {
+        const installment = formatBRL(product.price / 6);
+        const pixPrice = formatBRL(product.price * 0.95);
+
+        return `
+          <article class="group bg-white rounded-3xl border border-stone-200/80 overflow-hidden shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <!-- Imagem do Produto -->
+              <div class="relative aspect-[3/4] overflow-hidden bg-rebella-sand cursor-pointer" onclick="openProductModal(${product.id})">
+                <img 
+                  src="${product.image}" 
+                  onerror="this.src='https://placehold.co/600x800/EFEAE4/1C1917?text=${encodeURIComponent(product.name)}'"
+                  alt="${product.name}" 
+                  class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+                
+                ${product.badge ? `
+                  <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-white/95 text-rebella-dark shadow-xs">
+                    ${product.badge}
+                  </span>
+                ` : ''}
+
+                <!-- Botão Rápido no Hover / Mobile -->
+                <button 
+                  onclick="event.stopPropagation(); openProductModal(${product.id})"
+                  class="absolute bottom-3.5 left-3.5 right-3.5 py-3 rounded-2xl bg-rebella-dark/95 text-white text-xs font-semibold tracking-wide opacity-95 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-300 hover:bg-rebella-accent flex items-center justify-center gap-2 shadow-lg"
+                >
+                  <i data-lucide="eye" class="w-4 h-4"></i>
+                  Escolher Tamanho
+                </button>
+              </div>
+
+              <!-- Informações do Produto -->
+              <div class="p-5 pb-3">
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-rebella-muted">${product.category}</span>
+                <h3 onclick="openProductModal(${product.id})" class="font-serif text-lg font-bold text-rebella-dark mt-0.5 cursor-pointer hover:text-rebella-accent transition line-clamp-1">
+                  ${product.name}
+                </h3>
+
+                <!-- Valores -->
+                <div class="mt-3 space-y-0.5">
+                  ${product.oldPrice ? `<p class="text-xs text-stone-400 line-through">${formatBRL(product.oldPrice)}</p>` : '<p class="text-xs text-transparent select-none">-</p>'}
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-xl font-bold text-rebella-dark">${formatBRL(product.price)}</span>
+                    <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                      ${pixPrice} no PIX
+                    </span>
+                  </div>
+                  <p class="text-xs text-stone-500">ou 6x de ${installment} sem juros</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tamanhos Disponíveis e Ação -->
+            <div class="px-5 pb-5 pt-2 flex items-center justify-between border-t border-stone-100 mt-2">
+              <div class="flex flex-wrap gap-1">
+                ${product.sizes.slice(0, 4).map(s => `
+                  <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-rebella-sand text-stone-700">${s}</span>
+                `).join('')}
+              </div>
+              <button 
+                onclick="quickAdd(${product.id})" 
+                title="Adicionar rápido à sacola"
+                class="p-2.5 rounded-full bg-rebella-sand hover:bg-rebella-accent hover:text-white text-rebella-dark transition"
+              >
+                <i data-lucide="plus" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    // Filtrar por Categoria
+    function filterByCategory(category) {
+      currentCategory = category;
+      
+      // Atualizar estilo dos botões
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.classList.remove('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+          btn.classList.add('bg-rebella-dark', 'text-white');
+        } else {
+          btn.classList.remove('bg-rebella-dark', 'text-white');
+          btn.classList.add('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+        }
+      });
+
+      renderProducts();
+    }
+
+    // Resetar Filtros
+    function resetFilters() {
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      document.getElementById('search-input-mobile').value = '';
+      filterByCategory('Todos');
+    }
+
+    // Listeners de Busca
+    ['search-input', 'search-input-mobile'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', (e) => {
+          searchQuery = e.target.value;
+          renderProducts();
+        });
+      }
+    });
+
+    // Abrir Modal de Detalhes do Produto
+    function openProductModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      selectedModalSize = product.sizes[0];
+      selectedModalColor = product.colors[0];
+
+      const modal = document.getElementById('product-modal');
+      const content = document.getElementById('modal-content');
+
+      content.innerHTML = `
+        <div class="bg-rebella-sand aspect-[3/4] md:aspect-auto h-72 md:h-full">
+          <img 
+            src="${product.image}" 
+            onerror="this.src='https://placehold.co/600x800/EFEAE4/1C1917?text=Rebella'"
+            alt="${product.name}" 
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-rebella-accent">${product.category}</span>
+            <h3 class="font-serif text-2xl font-bold text-rebella-dark mt-1">${product.name}</h3>
+            
+            <div class="mt-3">
+              ${product.oldPrice ? `<span class="text-sm text-stone-400 line-through mr-2">${formatBRL(product.oldPrice)}</span>` : ''}
+              <span class="text-2xl font-bold text-rebella-dark">${formatBRL(product.price)}</span>
+              <p class="text-xs text-emerald-700 font-semibold mt-0.5">
+                ${formatBRL(product.price * 0.95)} à vista no PIX (5% OFF)
+              </p>
+            </div>
+
+            <p class="text-sm text-stone-600 mt-4 leading-relaxed">
+              ${product.description}
+            </p>
+
+            <!-- Seleção de Cor -->
+            <div class="mt-5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                Cor: <span id="modal-selected-color" class="text-rebella-accent">${selectedModalColor}</span>
+              </label>
+              <div class="flex flex-wrap gap-2">
+                ${product.colors.map((color, idx) => `
+                  <button 
+                    type="button"
+                    onclick="selectModalColor('${color}', this)"
+                    class="modal-color-btn px-3.5 py-1.5 rounded-full text-xs font-medium border transition ${idx === 0 ? 'border-rebella-dark bg-rebella-dark text-white' : 'border-stone-300 text-stone-700 hover:border-rebella-dark'}"
+                  >
+                    ${color}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Seleção de Tamanho -->
+            <div class="mt-5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-2">
+                Tamanho: <span id="modal-selected-size" class="text-rebella-accent">${selectedModalSize}</span>
+              </label>
+              <div class="flex flex-wrap gap-2">
+                ${product.sizes.map((size, idx) => `
+                  <button 
+                    type="button"
+                    onclick="selectModalSize('${size}', this)"
+                    class="modal-size-btn px-4 py-2 rounded-xl text-xs font-bold border transition ${idx === 0 ? 'border-rebella-accent bg-rebella-accent text-white' : 'border-stone-300 text-stone-700 hover:border-rebella-dark'}"
+                  >
+                    ${size}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <button 
+            onclick="addToCart(${product.id}, selectedModalSize, selectedModalColor); closeProductModal();"
+            class="w-full py-4 rounded-full bg-rebella-dark hover:bg-rebella-accent text-white font-semibold text-sm tracking-wide transition shadow-lg flex items-center justify-center gap-2"
+          >
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            Adicionar à Sacola
+          </button>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function selectModalColor(color, btn) {
+      selectedModalColor = color;
+      document.getElementById('modal-selected-color').textContent = color;
+      document.querySelectorAll('.modal-color-btn').forEach(b => {
+        b.classList.remove('border-rebella-dark', 'bg-rebella-dark', 'text-white');
+        b.classList.add('border-stone-300', 'text-stone-700');
+      });
+      btn.classList.remove('border-stone-300', 'text-stone-700');
+      btn.classList.add('border-rebella-dark', 'bg-rebella-dark', 'text-white');
+    }
+
+    function selectModalSize(size, btn) {
+      selectedModalSize = size;
+      document.getElementById('modal-selected-size').textContent = size;
+      document.querySelectorAll('.modal-size-btn').forEach(b => {
+        b.classList.remove('border-rebella-accent', 'bg-rebella-accent', 'text-white');
+        b.classList.add('border-stone-300', 'text-stone-700');
+      });
+      btn.classList.remove('border-stone-300', 'text-stone-700');
+      btn.classList.add('border-rebella-accent', 'bg-rebella-accent', 'text-white');
+    }
+
+    function closeProductModal() {
+      const modal = document.getElementById('product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Adicionar Rápido (Tamanho e Cor padrão)
+    function quickAdd(productId) {
+      const product = products.find(p => p.id === productId);
+      if (product) {
+        addToCart(product.id, product.sizes[0], product.colors[0]);
+      }
+    }
+
+    // Adicionar Item ao Carrinho
+    function addToCart(productId, size, color) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+
+      const existingIndex = cart.findIndex(item => item.id === productId && item.size === size && item.color === color);
+      
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          size: size,
+          color: color,
+          qty: 1
+        });
+      }
+
+      updateCartUI();
+      showToast(`"${product.name}" (${size}) adicionado à sacola!`);
+    }
+
+    // Alterar Quantidade no Carrinho
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    // Atualizar Interface do Carrinho
+    function updateCartUI() {
+      const badge = document.getElementById('cart-badge');
+      const itemsContainer = document.getElementById('cart-items');
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const totalEl = document.getElementById('cart-total');
+      const shippingEl = document.getElementById('cart-shipping');
+      const installmentsEl = document.getElementById('cart-installments');
+      const freeShippingBar = document.getElementById('free-shipping-bar');
+      const freeShippingText = document.getElementById('free-shipping-text');
+      const customerFields = document.getElementById('checkout-customer-fields');
+
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+      badge.textContent = totalQty;
+
+      // Exibir campos de dados do cliente apenas quando houver itens na sacola
+      if (cart.length > 0) {
+        customerFields.classList.remove('hidden');
+      } else {
+        customerFields.classList.add('hidden');
+      }
+
+      // Barra de Frete Grátis (Meta: R$ 299,90)
+      const freeShippingGoal = 299.90;
+      const progress = Math.min((subtotal / freeShippingGoal) * 100, 100);
+      freeShippingBar.style.width = `${progress}%`;
+
+      let shippingCost = 0;
+
+      if (subtotal >= freeShippingGoal) {
+        freeShippingText.innerHTML = `<span class="text-emerald-700 font-bold">🎉 Parabéns! Você ganhou FRETE GRÁTIS!</span>`;
+        shippingEl.textContent = 'GRÁTIS';
+        shippingEl.classList.add('text-emerald-700');
+        shippingCost = 0;
+      } else {
+        const missing = freeShippingGoal - subtotal;
+        freeShippingText.innerHTML = `Faltam <span class="font-bold text-rebella-accent">${formatBRL(missing)}</span> para Frete Grátis!`;
+        shippingEl.classList.remove('text-emerald-700');
+
+        if (subtotal === 0) {
+          shippingEl.textContent = 'Informe o CEP acima';
+          shippingCost = 0;
+        } else if (calculatedShipping !== null) {
+          shippingCost = calculatedShipping;
+          shippingEl.textContent = formatBRL(shippingCost);
+        } else {
+          shippingEl.textContent = 'Informe o CEP acima';
+          shippingCost = 0;
+        }
+      }
+
+      const finalTotal = subtotal + shippingCost;
+
+      subtotalEl.textContent = formatBRL(subtotal);
+      totalEl.textContent = formatBRL(finalTotal);
+      installmentsEl.textContent = finalTotal > 0 ? `ou 6x de ${formatBRL(finalTotal / 6)} sem juros` : 'ou em até 6x sem juros';
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-full bg-rebella-sand flex items-center justify-center text-stone-400 mb-4">
+              <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+            </div>
+            <h4 class="font-serif text-lg font-bold text-rebella-dark">Sua sacola está vazia</h4>
+            <p class="text-xs text-stone-500 max-w-xs mt-1 mb-6">Explore nossa coleção e escolha peças exclusivas confeccionadas para você.</p>
+            <button onclick="toggleCart(false)" class="px-6 py-2.5 rounded-full bg-rebella-dark text-white text-xs font-semibold hover:bg-rebella-accent transition">
+              Ver Coleção
+            </button>
+          </div>
+        `;
+      } else {
+        itemsContainer.innerHTML = cart.map((item, idx) => `
+          <div class="flex gap-4 bg-rebella-bg p-3.5 rounded-2xl border border-stone-200/70">
+            <img src="${item.image}" alt="${item.name}" class="w-20 h-24 rounded-xl object-cover bg-stone-200 shrink-0" />
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <h4 class="font-serif font-bold text-sm text-rebella-dark line-clamp-1">${item.name}</h4>
+                <p class="text-xs text-stone-500 mt-0.5">Tam: <strong>${item.size}</strong> | Cor: <strong>${item.color}</strong></p>
+              </div>
+              <div class="flex items-center justify-between mt-2">
+                <span class="font-bold text-sm text-rebella-dark">${formatBRL(item.price * item.qty)}</span>
+                <div class="flex items-center bg-white rounded-full border border-stone-200 px-1.5 py-0.5">
+                  <button onclick="updateQty(${idx}, -1)" class="w-6 h-6 flex items-center justify-center text-stone-600 hover:text-rebella-accent font-bold">-</button>
+                  <span class="px-2 text-xs font-bold">${item.qty}</span>
+                  <button onclick="updateQty(${idx}, 1)" class="w-6 h-6 flex items-center justify-center text-stone-600 hover:text-rebella-accent font-bold">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      lucide.createIcons();
+    }
+
+    // Abrir / Fechar Gaveta da Sacola
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    // Finalizar Pedido
+    function checkoutOrder(e) {
+      if (e) e.preventDefault();
+
+      if (cart.length === 0) {
+        showToast('Adicione pelo menos uma peça à sacola antes de finalizar.');
+        return;
+      }
+
+      const name = document.getElementById('customer-name').value.trim();
+      const email = document.getElementById('customer-email').value.trim();
+      const whatsapp = document.getElementById('customer-whatsapp').value.trim();
+      const cep = document.getElementById('customer-cep').value.trim();
+      const street = document.getElementById('customer-street').value.trim();
+      const number = document.getElementById('customer-number').value.trim();
+      const neighborhood = document.getElementById('customer-neighborhood').value.trim();
+      const city = document.getElementById('customer-city').value.trim();
+
+      if (!name || !email || !whatsapp || cep.replace(/\D/g, '').length < 8 || !street || !number || !neighborhood || !city) {
+        showToast('Por favor, preencha todos os seus dados e o endereço completo com CEP.');
+        return;
+      }
+
+      const total = document.getElementById('cart-total').textContent;
+      const firstName = name.split(' ')[0];
+
+      cart = [];
+      calculatedShipping = null;
+      document.getElementById('checkout-form').reset();
+      updateCartUI();
+      toggleCart(false);
+      showToast(`Obrigada, ${firstName}! Pedido de ${total} para ${city} (CEP ${cep}) enviado via WhatsApp.`);
+    }
+
+    // Menu Mobile
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+    document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+    // Newsletter
+    function handleNewsletter(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Cupom REBELLA10 enviado para o seu e-mail!');
+    }
+
+    // Notificação Toast
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = message;
+      
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3500);
+    }
+
+    // Inicializar Loja ao Carregar
+    window.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartUI();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
+```
